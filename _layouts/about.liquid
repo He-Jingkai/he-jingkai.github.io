@@ -69,6 +69,20 @@ layout: default
       {% include education.liquid %}
     {% endif %}
 
+    {% if page.awards %}
+      <h2 id="awards">Awards &amp; Honors</h2>
+      <ul class="awards">
+        {% for award in page.awards %}
+          <li>
+            <strong>{{ award.title }}.</strong>
+            {{ award.details }}
+            {% if award.url %}<a href="{{ award.url }}" aria-label="{{ award.title }} website">[website]</a>{% endif %}
+            {% if award.zh %}<span lang="zh-Hans">{{ award.zh }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
